@@ -1,0 +1,28 @@
+# Rust build artifacts
+/target/
+**/target/
+Cargo.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+
+# Protobuf compiler (local installation)
+protoc/
+protoc.zip
+
+# Generated files (these should be regenerated)
+**/src/generated/

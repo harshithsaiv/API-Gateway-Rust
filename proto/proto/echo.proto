@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package echo.v1;
+
+// EchoService - A simple service for testing the API Gateway
+service EchoService {
+  // Simple echo that returns the same message
+  rpc Echo(EchoRequest) returns (EchoResponse);
+  
+  // Streaming echo for testing streaming capabilities
+  rpc StreamEcho(stream EchoRequest) returns (stream EchoResponse);
+  
+  // Health check endpoint
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Echo request message
+message EchoRequest {
+  string message = 1;
+  string tenant_id = 2;
+  string request_id = 3;
+  map<string, string> metadata = 4;
+}
+
+// Echo response message
+message EchoResponse {
+  string message = 1;
+  string tenant_id = 2;
+  string request_id = 3;
+  int64 timestamp = 4;
+  map<string, string> metadata = 5;
+}
+
+// Health check request
+message HealthCheckRequest {
+  string service = 1;
+}
+
+// Health check response
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+    SERVICE_UNKNOWN = 3;
+  }
+  ServingStatus status = 1;
+}
