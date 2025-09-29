@@ -15,14 +15,14 @@ This API Gateway provides:
 ## 🏗️ **Architecture**
 
 ```
-┌─────────────┐    ┌─────────────────────┐    ┌─────────────────┐
-│   Clients   │───▶│   API Gateway      │───▶│ Backend Services │
-│             │    │                     │    │                 │
-│ HTTP/JSON   │    │ • Authentication    │    │ gRPC Services   │
-│             │    │ • Rate Limiting     │    │                 │
-│             │    │ • Circuit Breaker   │    │                 │
-│             │    │ • Observability     │    │                 │
-└─────────────┘    └─────────────────────┘    └─────────────────┘
+┌─────────────┐    ┌─────────────────────┐    ┌──────────────────┐
+│   Clients   │──> |   API Gateway       │───>│ Backend Services │
+│             │    │                     │    │                  │
+│ HTTP/JSON   │    │ • Authentication    │    │ gRPC Services    │
+│             │    │ • Rate Limiting     │    │                  │
+│             │    │ • Circuit Breaker   │    │                  │
+│             │    │ • Observability     │    │                  │
+└─────────────┘    └─────────────────────┘    └──────────────────┘
 ```
 
 ## 📦 **Project Structure**
@@ -105,51 +105,16 @@ cargo run -p gateway
 - Generated code goes to `proto/src/generated/` (gitignored)
 - Run `cargo build -p proto` to regenerate after proto changes
 
-## 📋 **Roadmap**
-
-### ✅ **Phase 1: Foundation** 
-- [x] Workspace setup
-- [x] Protocol Buffer definitions
-- [x] Code generation pipeline
-- [ ] Basic gRPC service implementation
-
-### 🔄 **Phase 2: Core Features**
-- [ ] HTTP server (JSON endpoints)
-- [ ] gRPC client integration  
-- [ ] Protocol translation layer
-- [ ] Error handling & validation
-
-### 📊 **Phase 3: Production Features**
-- [ ] JWT authentication & authorization
-- [ ] Redis-backed rate limiting
-- [ ] Circuit breaker pattern
-- [ ] OpenTelemetry integration
-- [ ] Structured logging
-- [ ] Health checks & metrics
-
-### 🚀 **Phase 4: Optimization**
-- [ ] Connection pooling
-- [ ] Load balancing strategies
-- [ ] Adaptive concurrency limiting
-- [ ] Performance benchmarking
-
-## 🤝 **Contributing**
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
 
 ## 📄 **License**
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🏢 **Production Considerations**
+<!-- ## 🏢 **Production Considerations**
 
 This gateway is designed for production use with:
 - **Target Performance**: 500+ RPS sustained
 - **Latency Requirements**: <50ms p95 latency  
 - **Reliability**: 99%+ success rate
 - **Observability**: Full request tracing & metrics
-- **Security**: Multi-tenant isolation & rate limiting
+- **Security**: Multi-tenant isolation & rate limiting -->
